@@ -1,122 +1,111 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Routes, Route } from 'react-router-dom'
 
-function App() {
-  const [count, setCount] = useState(0)
+import { PublicLayout } from './components/layout/PublicLayout.jsx'
+import { PortalLayout } from './components/layout/PortalLayout.jsx'
+import { ProtectedRoute, GuestRoute } from './components/Guard.jsx'
+import { ScrollToTop } from './components/ScrollToTop.jsx'
 
+import Landing from './pages/public/Landing.jsx'
+import About from './pages/public/About.jsx'
+import HowItWorks from './pages/public/HowItWorks.jsx'
+import Contact from './pages/public/Contact.jsx'
+
+import Login from './pages/auth/Login.jsx'
+import Register from './pages/auth/Register.jsx'
+
+import CitizenDashboard from './pages/citizen/Dashboard.jsx'
+import NewComplaint from './pages/citizen/NewComplaint.jsx'
+import MyComplaints from './pages/citizen/MyComplaints.jsx'
+import CitizenComplaintDetail from './pages/citizen/ComplaintDetail.jsx'
+import Profile from './pages/citizen/Profile.jsx'
+
+import AdminDashboard from './pages/admin/Dashboard.jsx'
+import AdminComplaints from './pages/admin/Complaints.jsx'
+import AdminComplaintDetail from './pages/admin/ComplaintDetail.jsx'
+import Departments from './pages/admin/Departments.jsx'
+import Users from './pages/admin/Users.jsx'
+import Analytics from './pages/admin/Analytics.jsx'
+import CityMap from './pages/admin/CityMap.jsx'
+import Intelligence from './pages/admin/Intelligence.jsx'
+
+import NotificationsPage from './pages/Notifications.jsx'
+import NotFound from './pages/NotFound.jsx'
+
+export default function App() {
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+      <ScrollToTop />
+      <Routes>
+        <Route element={<PublicLayout />}>
+          <Route index element={<Landing />} />
+          <Route path="about" element={<About />} />
+          <Route path="how-it-works" element={<HowItWorks />} />
+          <Route path="contact" element={<Contact />} />
+        </Route>
+
+        <Route
+          path="/login"
+          element={
+            <GuestRoute>
+              <Login />
+            </GuestRoute>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <GuestRoute>
+              <Register />
+            </GuestRoute>
+          }
+        />
+
+        <Route
+          path="/citizen"
+          element={
+            <ProtectedRoute role="citizen">
+              <PortalLayout />
+            </ProtectedRoute>
+          }
         >
-          Count is {count}
-        </button>
-      </section>
+          <Route index element={<CitizenDashboard />} />
+          <Route path="complaints" element={<MyComplaints />} />
+          <Route path="complaints/new" element={<NewComplaint />} />
+          <Route path="complaints/:id" element={<CitizenComplaintDetail />} />
+          <Route path="profile" element={<Profile />} />
+        </Route>
 
-      <div className="ticks"></div>
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute role="admin">
+              <PortalLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
+          <Route path="complaints" element={<AdminComplaints />} />
+          <Route path="complaints/:id" element={<AdminComplaintDetail />} />
+          <Route path="departments" element={<Departments />} />
+          <Route path="users" element={<Users />} />
+          <Route path="analytics" element={<Analytics />} />
+          <Route path="map" element={<CityMap />} />
+          <Route path="intelligence" element={<Intelligence />} />
+        </Route>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <Route
+          path="/notifications"
+          element={
+            <ProtectedRoute>
+              <PortalLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<NotificationsPage />} />
+        </Route>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </>
   )
 }
-
-export default App

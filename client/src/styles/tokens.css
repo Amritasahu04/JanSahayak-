@@ -1,0 +1,181 @@
+/* =========================================================================
+   JanSahayak — Design Tokens
+   Civic-tech aesthetic: deep navy + electric blue + teal on clean surfaces,
+   with a coordinated immersive dark theme for geospatial views.
+   ========================================================================= */
+
+:root {
+  /* ---- Brand: navy scale (structure, dark surfaces, headings) ---- */
+  --navy-950: #050e1c;
+  --navy-900: #08152a;
+  --navy-800: #0a1a2f;
+  --navy-700: #0b2038;
+  --navy-600: #122a46;
+  --navy-500: #1c3a5c;
+  --navy-400: #2b4f77;
+
+  /* ---- Brand: electric blue (primary accent) ---- */
+  --blue-700: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-500: #3b82f6;
+  --blue-400: #60a5fa;
+  --blue-300: #93c5fd;
+  --blue-100: #dbeafe;
+  --blue-50: #eff5ff;
+
+  /* ---- Brand: teal (secondary accent) ---- */
+  --teal-700: #0f766e;
+  --teal-600: #0d9488;
+  --teal-500: #14b8a6;
+  --teal-400: #2dd4bf;
+  --teal-100: #ccfbf1;
+  --teal-50: #ecfdf7;
+
+  /* ---- Neutrals ---- */
+  --white: #ffffff;
+  --grey-25: #fafbfe;
+  --grey-50: #f4f6fb;
+  --grey-100: #e8ecf4;
+  --grey-200: #d8deea;
+  --grey-300: #c3cbd9;
+  --grey-400: #94a3b8;
+  --grey-500: #64748b;
+  --grey-600: #475569;
+  --grey-700: #334155;
+  --grey-800: #1e293b;
+
+  /* ---- Status palette ---- */
+  --st-submitted: #64748b;
+  --st-submitted-bg: #f1f5f9;
+  --st-acknowledged: #2563eb;
+  --st-acknowledged-bg: #eff5ff;
+  --st-progress: #d97706;
+  --st-progress-bg: #fef3c7;
+  --st-resolved: #0d9488;
+  --st-resolved-bg: #ecfdf7;
+  --st-rejected: #dc2626;
+  --st-rejected-bg: #fee2e2;
+
+  /* ---- Priority palette ---- */
+  --pr-low: #0d9488;
+  --pr-normal: #2563eb;
+  --pr-high: #ea580c;
+  --pr-critical: #dc2626;
+
+  /* ---- Semantic (light theme defaults) ---- */
+  --bg-app: var(--grey-50);
+  --bg-surface: var(--white);
+  --bg-raised: var(--white);
+  --bg-subtle: var(--grey-25);
+  --bg-inset: var(--grey-50);
+  --bg-hover: #eef2fa;
+  --border: var(--grey-100);
+  --border-strong: var(--grey-200);
+  --text-strong: var(--navy-800);
+  --text-body: #33415a;
+  --text-muted: #7c8aa5;
+  --text-faint: #a4b0c4;
+  --text-inverse: #ffffff;
+
+  --focus-ring: rgba(37, 99, 235, 0.45);
+  --overlay: rgba(8, 21, 42, 0.55);
+
+  /* ---- Brand gradient ---- */
+  --grad-primary: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #14b8a6 130%);
+  --grad-navy: linear-gradient(150deg, #0a1a2f 0%, #0b2038 45%, #122a46 100%);
+  --grad-hero: radial-gradient(
+      1100px 520px at 8% -10%,
+      rgba(37, 99, 235, 0.35),
+      transparent 60%
+    ),
+    radial-gradient(900px 480px at 95% 0%, rgba(20, 184, 166, 0.28), transparent 55%),
+    linear-gradient(155deg, #08152a 0%, #0a1a2f 50%, #0b2038 100%);
+
+  /* ---- Radii ---- */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 30px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows ---- */
+  --shadow-xs: 0 1px 2px rgba(10, 26, 47, 0.06);
+  --shadow-sm: 0 2px 6px -2px rgba(10, 26, 47, 0.1);
+  --shadow-md: 0 10px 26px -14px rgba(10, 26, 47, 0.22);
+  --shadow-lg: 0 26px 50px -26px rgba(10, 26, 47, 0.3);
+  --shadow-glow: 0 12px 28px -12px rgba(37, 99, 235, 0.55);
+
+  /* ---- Typography ---- */
+  --font-display: 'Sora', 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
+
+  --fs-2xs: 0.6875rem; /* 11 */
+  --fs-xs: 0.75rem; /* 12 */
+  --fs-sm: 0.8125rem; /* 13 */
+  --fs-base: 0.9375rem; /* 15 */
+  --fs-md: 1rem; /* 16 */
+  --fs-lg: 1.125rem; /* 18 */
+  --fs-xl: 1.375rem; /* 22 */
+  --fs-2xl: 1.75rem; /* 28 */
+  --fs-3xl: 2.25rem; /* 36 */
+  --fs-4xl: 3rem; /* 48 */
+  --fs-5xl: 3.75rem; /* 60 */
+
+  /* ---- Spacing rhythm (multiples of 4) ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --sidebar-w: 264px;
+  --sidebar-w-collapsed: 76px;
+  --topbar-h: 68px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-slow: 420ms;
+}
+
+/* ---- Dark geospatial theme scope (maps, dark panels) ---- */
+.theme-dark {
+  --bg-app: var(--navy-950);
+  --bg-surface: var(--navy-800);
+  --bg-raised: var(--navy-700);
+  --bg-subtle: var(--navy-800);
+  --bg-inset: var(--navy-900);
+  --bg-hover: rgba(59, 130, 246, 0.12);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-strong: #f1f5f9;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+  --text-inverse: var(--navy-900);
+  --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  --overlay: rgba(3, 9, 20, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+  }
+}
