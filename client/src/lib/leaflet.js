@@ -1,4 +1,3 @@
-import L from 'leaflet'
 // markercluster registers itself on the Leaflet instance (UMD require('leaflet')).
 import 'leaflet.markercluster'
 
@@ -59,12 +58,27 @@ export function escapeHtml(value = '') {
     .replace(/"/g, '&quot;')
 }
 
+/**
+ * Public, keyless tile sources.
+ *
+ * OSM is used for the standard street layer. The dark style is produced by a
+ * CSS filter on that real tile layer, so it does not depend on a CARTO API key.
+ * Esri World Imagery supplies the satellite layer.
+ */
 export const TILE_URLS = {
-  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-  light: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+  dark: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  light: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  satellite:
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
 }
 
-export const TILE_ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+export const OSM_ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'
+
+export const SATELLITE_ATTRIBUTION =
+  'Tiles &copy; Esri &mdash; Sources: Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+
+// Backwards-compatible attribution used by the existing complaint location picker.
+export const TILE_ATTRIBUTION = OSM_ATTRIBUTION
 
 export default L

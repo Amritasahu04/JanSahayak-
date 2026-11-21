@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react'
 import { MapContainer, TileLayer, useMap } from 'react-leaflet'
 import L, {
   TILE_URLS,
-  TILE_ATTRIBUTION,
+  OSM_ATTRIBUTION,
+  SATELLITE_ATTRIBUTION,
   STATUS_COLORS,
+  CATEGORY_COLORS,
   pinIcon,
   escapeHtml,
   ensureHeatPlugin,
@@ -28,7 +30,14 @@ function popupHtml(complaint) {
   </div>`
 }
 
-function MarkersLayer({ complaints, clustered, onSelect }) {
+function colorForComplaint(complaint, colorBy) {
+  if (colorBy === 'category') {
+    return CATEGORY_COLORS[complaint.category] || '#2563eb'
+  }
+  return STATUS_COLORS[complaint.status] || STATUS_COLORS.submitted
+}
+
+function MarkersLayer({ complaints, clustered, onSelect, colorBy = 'status', showPopup = true }) {
   const map = useMap()
 
   useEffect(() => {
@@ -44,9 +53,8 @@ function MarkersLayer({ complaints, clustered, onSelect }) {
         removeOutsideVisibleBounds: true,
       })
       points.forEach(({ c, ll }) => {
-        const color = STATUS_COLORS[c.status] || STATUS_COLORS.submitted
-        const marker = L.marker(ll, { icon: pinIcon(color) })
-        marker.bindPopup(popupHtml(c))
+        const marker = L.marker(ll, { icon: pinIcon(colorForComplaint(c, colorBy)) })
+        if (showPopup) marker.bindPopup(popupHtml(c))
         if (onSelect) marker.on('click', () => onSelect(c))
         group.addLayer(marker)
       })
@@ -55,15 +63,14 @@ function MarkersLayer({ complaints, clustered, onSelect }) {
     }
 
     const layers = points.map(({ c, ll }) => {
-      const color = STATUS_COLORS[c.status] || STATUS_COLORS.submitted
-      const marker = L.marker(ll, { icon: pinIcon(color) })
-      marker.bindPopup(popupHtml(c))
+      const marker = L.marker(ll, { icon: pinIcon(colorForComplaint(c, colorBy)) })
+      if (showPopup) marker.bindPopup(popupHtml(c))
       if (onSelect) marker.on('click', () => onSelect(c))
       marker.addTo(map)
       return marker
     })
     return () => layers.forEach((l) => map.removeLayer(l))
-  }, [map, complaints, clustered, onSelect])
+  }, [map, complaints, clustered, onSelect, colorBy, showPopup])
 
   return null
 }
@@ -136,13 +143,17 @@ export function ComplaintMap({
   zoom = DEFAULT_MAP_ZOOM,
   height = 520,
   dark = false,
+  tile,
   showHeat = false,
   showClusters = true,
+  showPopup = true,
+  colorBy = 'status',
   fit = false,
   onSelect,
   className = '',
   children,
 }) {
+  const tileUrl = tile ? TILE_URLS[tile] : dark ? TILE_URLS.dark : TILE_URLS.light
   return (
     <div className={`map-canvas ${className}`} style={{ height }}>
       <MapContainer
@@ -154,15 +165,33 @@ export function ComplaintMap({
         style={{ height: '100%', width: '100%' }}
       >
         <TileLayer
-          url={dark ? TILE_URLS.dark : TILE_URLS.light}
-          attribution={TILE_ATTRIBUTION}
-          maxZoom={19}
+          key={tile || (dark ? 'dark' : 'light')}
+          url={tileUrl}
+          attribution={tile === 'satellite' ? SATELLITE_ATTRIBUTION : OSM_ATTRIBUTION}
+          className={tile === 'dark' || (!tile && dark) ? 'leaflet-tile-layer--dark' : ''}
+          maxZoom={tile === 'satellite' ? 19 : 19}
+          updateWhenIdle
+          keepBuffer={3}
         />
         {fit && <FitToMarkers complaints={complaints} />}
         {showHeat && <HeatLayer complaints={complaints} />}
-        {showClusters && <MarkersLayer complaints={complaints} clustered onSelect={onSelect} />}
+        {showClusters && (
+          <MarkersLayer
+            complaints={complaints}
+            clustered
+            onSelect={onSelect}
+            colorBy={colorBy}
+            showPopup={showPopup}
+          />
+        )}
         {!showClusters && !showHeat && (
-          <MarkersLayer complaints={complaints} clustered={false} onSelect={onSelect} />
+          <MarkersLayer
+            complaints={complaints}
+            clustered={false}
+            onSelect={onSelect}
+            colorBy={colorBy}
+            showPopup={showPopup}
+          />
         )}
         {children}
       </MapContainer>

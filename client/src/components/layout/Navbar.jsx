@@ -10,6 +10,7 @@ const LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About' },
   { to: '/how-it-works', label: 'How It Works' },
+  { to: '/explore-map', label: 'Explore Map' },
   { to: '/contact', label: 'Contact' },
 ]
 

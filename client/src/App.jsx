@@ -9,6 +9,7 @@ import Landing from './pages/public/Landing.jsx'
 import About from './pages/public/About.jsx'
 import HowItWorks from './pages/public/HowItWorks.jsx'
 import Contact from './pages/public/Contact.jsx'
+import ExploreMap from './pages/public/ExploreMap.jsx'
 
 import Login from './pages/auth/Login.jsx'
 import Register from './pages/auth/Register.jsx'
@@ -42,6 +43,8 @@ export default function App() {
           <Route path="how-it-works" element={<HowItWorks />} />
           <Route path="contact" element={<Contact />} />
         </Route>
+
+        <Route path="/explore-map" element={<ExploreMap />} />
 
         <Route
           path="/login"
