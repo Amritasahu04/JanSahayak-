@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Frontend-React%20%7C%20TypeScript-blue?style=for-the-badge" alt="Frontend">
   <img src="https://img.shields.io/badge/Backend-Node.js%20%7C%20Express-green?style=for-the-badge" alt="Backend">
   <img src="https://img.shields.io/badge/Database-MongoDB-darkgreen?style=for-the-badge" alt="Database">
-  >>> https://jansahayak-client.vercel.app/ <<<
+  <p> https://jansahayak-client.vercel.app/ </p>
 </p>
 
 ---
